@@ -171,7 +171,10 @@ func manifestOf(dir string) (*Manifest, error) {
 
 // ContentSecurityPolicy is sent with every file Handler serves. It is the
 // policy of web/index.html plus frame-ancestors, which a <meta> cannot carry.
-const ContentSecurityPolicy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+// It is 'self', not 'none': the page loads explorer.html in a same-origin
+// iframe, and 'none' would block that too. explorer.html has no policy of its
+// own, so this header gives it the page's for the first time.
+const ContentSecurityPolicy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
 
 // Handler serves dir under prefix, as GitHub Pages serves the repository's
 // site under /playground/. It adds the headers a static host may not, which
@@ -191,7 +194,7 @@ func Handler(dir, prefix string) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Cache-Control", "no-store")
 		// frame-ancestors cannot be set from a <meta> element, so it travels
-		// as a header; the rest repeats the page's own policy.
+		// as a header, with the policy of web/index.html.
 		w.Header().Set("Content-Security-Policy", ContentSecurityPolicy)
 		files.ServeHTTP(w, r)
 	})
