@@ -139,6 +139,43 @@ func TestHandler(t *testing.T) {
 	}
 }
 
+func TestHandlerSendsTheCSPHeaderWithFrameAncestors(t *testing.T) {
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "index.html"), []byte("<p>hi</p>"), 0o644)
+	for _, p := range []string{"/playground/", "/playground/index.html"} {
+		rec := httptest.NewRecorder()
+		Handler(dir, "/playground").ServeHTTP(rec, httptest.NewRequest("GET", p, nil))
+		got := rec.Header().Get("Content-Security-Policy")
+		if !strings.Contains(got, "frame-ancestors 'self'") {
+			t.Fatalf("%s: Content-Security-Policy %q lacks frame-ancestors", p, got)
+		}
+	}
+}
+
+// The header repeats the policy of web/index.html; a change to one alone would
+// leave the page under two different policies.
+func TestHeaderPolicyMatchesTheMetaPolicy(t *testing.T) {
+	page, err := os.ReadFile(filepath.Join("..", "..", "web", "index.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const open = `http-equiv="Content-Security-Policy" content="`
+	s := string(page)
+	i := strings.Index(s, open)
+	if i < 0 {
+		t.Fatal("web/index.html carries no CSP meta")
+	}
+	s = s[i+len(open):]
+	end := strings.Index(s, `"`)
+	if end < 0 {
+		t.Fatal("the CSP meta has no closing quote")
+	}
+	meta := s[:end]
+	if want := strings.TrimSuffix(ContentSecurityPolicy, "; frame-ancestors 'self'"); meta != want {
+		t.Fatalf("meta policy %q differs from the header's %q", meta, want)
+	}
+}
+
 func TestVerify(t *testing.T) {
 	dir := t.TempDir()
 	os.WriteFile(filepath.Join(dir, "a.txt"), []byte("a"), 0o644)
