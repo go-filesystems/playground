@@ -3,24 +3,24 @@ module github.com/go-filesystems/playground
 go 1.27.4
 
 require (
-	github.com/go-fde/apfs v0.3.0
-	github.com/go-fde/luks v0.2.0
-	github.com/go-filesystems/apfs v0.4.1
-	github.com/go-filesystems/btrfs v0.3.0
-	github.com/go-filesystems/detect v0.4.0
-	github.com/go-filesystems/exfat v0.4.0
-	github.com/go-filesystems/ext4 v0.3.0
-	github.com/go-filesystems/fat32 v0.9.0
-	github.com/go-filesystems/hfsplus v0.4.0
-	github.com/go-filesystems/interface v0.5.0
-	github.com/go-filesystems/iso9660 v0.4.0
-	github.com/go-filesystems/ntfs v0.2.0
-	github.com/go-filesystems/squashfs v0.4.0
-	github.com/go-filesystems/ufs v0.3.0
-	github.com/go-filesystems/webdav v0.6.0
-	github.com/go-filesystems/xfs v0.3.0
-	github.com/go-filesystems/zfs v0.3.0
-	github.com/playwright-community/playwright-go v0.5700.1
+	github.com/go-fde/apfs v0.5.1
+	github.com/go-fde/luks v0.5.2
+	github.com/go-filesystems/apfs v0.8.13
+	github.com/go-filesystems/btrfs v0.7.4
+	github.com/go-filesystems/detect v0.6.0
+	github.com/go-filesystems/exfat v0.9.1
+	github.com/go-filesystems/ext4 v0.8.2
+	github.com/go-filesystems/fat32 v0.15.1
+	github.com/go-filesystems/hfsplus v0.28.0
+	github.com/go-filesystems/interface v0.6.0
+	github.com/go-filesystems/iso9660 v0.5.3
+	github.com/go-filesystems/ntfs v0.7.2
+	github.com/go-filesystems/squashfs v0.9.4
+	github.com/go-filesystems/ufs v0.5.4
+	github.com/go-filesystems/webdav v0.9.1
+	github.com/go-filesystems/xfs v0.5.4
+	github.com/go-filesystems/zfs v0.8.6
+	github.com/playwright-community/playwright-go v0.6401.0
 	github.com/spf13/cobra v1.10.2
 )
 
@@ -39,7 +39,7 @@ require (
 	github.com/go-encryptions/ccm v0.0.0-20260927083542-1713f748107c // indirect
 	github.com/go-encryptions/xts v0.1.0 // indirect
 	github.com/go-encryptions/zfscrypt v0.0.0-20260927173133-ff7dd33bb415 // indirect
-	github.com/go-fileshare/explorer v0.4.0 // indirect
+	github.com/go-fileshare/explorer v0.4.1 // indirect
 	github.com/go-fileshare/portal v0.3.2 // indirect
 	github.com/go-filesystems/hostcopy v0.1.0 // indirect
 	github.com/go-filesystems/osfs v0.3.0 // indirect
